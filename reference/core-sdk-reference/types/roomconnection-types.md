@@ -69,6 +69,17 @@
 | `file?: ChatFileShare` | Present on chat messages that carry a shared file (see [`ChatFileShare`](../api-reference/roomconnectionclient/file-sharing.md#chatfileshare)). Pass this to `downloadFile`                                                                                                               |
 | `broadcast?: boolean` | `true` if the host sent this chat message to every breakout group (see the `isBroadcast` parameter of `sendChatMessage`)                                                                                                                                                                    |
 | `breakoutGroup?: string` | Id of the breakout group the chat message was sent in. Not present for chat messages sent in the main room                                                                                                                                                                                  |
+| `mentions?: ChatMessageMention[]` | Participants the chat message mentions (see [`ChatMessageMention`](#chatmessagemention)). Not present when it mentions no one. See [Chat mentions](../api-reference/roomconnectionclient/#chat-mentions) |
+| `mentionsLocalParticipant: boolean` | `true` if one of the `mentions` has the local participant's `clientId` |
+
+## ChatMessageMention: <mark style="color:green;">\<Object></mark> <a href="#chatmessagemention" id="chatmessagemention"></a>
+
+A participant mentioned in a chat message. Write it in the chat message's `text` as `@displayName`.
+
+| Property              | Description                                                                                         |
+| --------------------- | --------------------------------------------------------------------------------------------------- |
+| `clientId: string`    | Id of the mentioned participant (their `id`). It changes when the participant leaves and rejoins    |
+| `displayName: string` | Display name of the mentioned participant                                                           |
 
 ## LocalScreenshareState: <mark style="color:green;">\<Object></mark> <a href="#clientview" id="clientview"></a>
 

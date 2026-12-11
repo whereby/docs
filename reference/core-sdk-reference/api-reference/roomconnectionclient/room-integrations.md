@@ -47,7 +47,7 @@ if (youtube && content) {
 stopRoomIntegration(options: { roomIntegrationSessionId: string; intent?: "stop" | "end" }): void
 ```
 
-Stop a running session for everyone. Only the participant who started it, or a host, can stop it. Check `session.canStop` first. `intent` defaults to `"stop"`. Pass `"end"` when the user deliberately closed the content, for example after a `whereby:close` message from the content frame.
+Stop a running session for everyone. Only the participant who started it, or a participant whose role is `owner`, `host` or `assistant`, can stop it. Check `session.canStop` first. `intent` defaults to `"stop"`. Pass `"end"` when the user deliberately closed the content, for example after a `whereby:close` message from the content frame.
 
 #### `updateRoomIntegrationProps(options): void`
 
@@ -113,7 +113,7 @@ See [RoomConnection Types](../../types/roomconnection-types.md#roomintegration) 
 | `unknown_integration`     | SDK, start and stop   | Start: no integration with that `roomIntegrationId`, often because the list hasn't loaded yet. Stop: no running session with that `roomIntegrationSessionId`. |
 | `integration_not_enabled` | SDK, start            | The integration exists but isn't switched on for this room. |
 | `invalid_content`         | SDK, start and update | `tagName` isn't a custom element name, `shareUrl` isn't `https`, or `props` isn't a flat object of strings, numbers, booleans and `null`. |
-| `not_allowed_to_stop`     | SDK, stop             | You didn't start this session and you aren't a host. |
+| `not_allowed_to_stop`     | SDK, stop             | You didn't start this session, and your role isn't `owner`, `host` or `assistant`. |
 | `not_in_a_room`           | Server                | The server doesn't consider you a participant in the room. |
 | `forbidden`               | Server                | The server refused the request. |
 | `missing_parameters`      | Server                | The request was missing a field. |

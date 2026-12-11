@@ -13,7 +13,7 @@ This page lists the state and actions on `useRoomConnection`. Two more hooks ren
 | Action                       | Signature                                                                                                        | Description                                                                                                                                                                                       |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `startRoomIntegration`       | `(options: { roomIntegrationId: string; tagName: string; shareUrl: string; props?: RoomIntegrationProps }) => void` | Validate the content and ask the server to start sharing it with the room, or with your breakout group if you're in one. Local state doesn't change until the server confirms (see below).        |
-| `stopRoomIntegration`        | `(options: { roomIntegrationSessionId: string; intent?: "stop" \| "end" }) => void`                               | Stop a running integration for everyone. Only the participant who started it, or a host, can stop it. `intent` defaults to `"stop"`. Pass `"end"` when the user deliberately closed the content. |
+| `stopRoomIntegration`        | `(options: { roomIntegrationSessionId: string; intent?: "stop" \| "end" }) => void`                               | Stop a running integration for everyone. Only the participant who started it, or a participant whose role is `owner`, `host` or `assistant`, can stop it. `intent` defaults to `"stop"`. Pass `"end"` when the user deliberately closed the content. |
 | `updateRoomIntegrationProps` | `(options: { roomIntegrationSessionId: string; props: RoomIntegrationProps }) => void`                            | Merge `props` into a running session's props and send them to everyone in the room. `useRoomIntegrationView` calls this for you, so you only need it if you drive the content frame yourself.     |
 
 All three actions need a connected room. Called before that, they log a warning and do nothing.
@@ -88,7 +88,7 @@ interface RoomIntegrationSessionView {
     integration: RoomIntegration;
     isPresenter: boolean; // you started it
     presenterDisplayName: string | null; // null when isPresenter is true, or if the starter has left
-    canStop: boolean; // isPresenter, or you're a host
+    canStop: boolean; // isPresenter, or your role is owner, host or assistant
 }
 ```
 
@@ -103,7 +103,7 @@ See [Types](../types.md#roomintegration) for `RoomIntegration` and the other typ
 | `unknown_integration`     | SDK, start and stop | Start: no integration with that `roomIntegrationId`, often because the list hasn't loaded yet. Stop: no running session with that `roomIntegrationSessionId`. |
 | `integration_not_enabled` | SDK, start          | The integration exists but isn't switched on for this room. |
 | `invalid_content`         | SDK, start and update | `tagName` isn't a custom element name, `shareUrl` isn't `https`, or `props` isn't a flat object of strings, numbers, booleans and `null`. |
-| `not_allowed_to_stop`     | SDK, stop           | You didn't start this session and you aren't a host. |
+| `not_allowed_to_stop`     | SDK, stop           | You didn't start this session, and your role isn't `owner`, `host` or `assistant`. |
 | `not_in_a_room`           | Server              | The server doesn't consider you a participant in the room. |
 | `forbidden`               | Server              | The server refused the request. |
 | `missing_parameters`      | Server              | The request was missing a field. |

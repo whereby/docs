@@ -296,7 +296,7 @@ for (const session of roomConnection.getState().roomIntegrations.running) {
 }
 ```
 
-`canStop` is `true` for the participant who started the session and for hosts. For anyone else, `stopRoomIntegration` sets the `not_allowed_to_stop` error and sends nothing.
+`canStop` is `true` for the participant who started the session and for participants whose role is `owner`, `host` or `assistant`. For anyone else, `stopRoomIntegration` sets the `not_allowed_to_stop` error and sends nothing.
 
 ## Start from Node
 

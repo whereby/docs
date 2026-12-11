@@ -12,6 +12,16 @@
 
 {% embed url="https://developer.mozilla.org/en-US/docs/Web/API/MediaDeviceInfo" %}
 
+### DevicePermissionState: <mark style="color:green;">\<string></mark> <a href="#devicepermissionstate" id="devicepermissionstate"></a>
+
+Whether the browser lets the page use a camera or a microphone. Import the type from `@whereby.com/browser-sdk/react`. See [Camera and microphone permission](uselocalmedia.md#camera-and-microphone-permission).
+
+| Value       | Description                                                                                     |
+| ----------- | ----------------------------------------------------------------------------------------------- |
+| `"granted"` | Allowed                                                                                         |
+| `"denied"`  | Refused                                                                                         |
+| `"prompt"`  | Not known to be allowed or refused. The browser usually asks when media starts, but not always |
+
 ### RoomConnectionOptions: <mark style="color:green;">\<Object></mark> <a href="#roomconnectionoptions" id="roomconnectionoptions"></a>
 
 | Property                                                                              | Description                                                                                                                                                                   |

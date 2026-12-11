@@ -18,7 +18,7 @@ The hook returns a LocalMediaReference object with the following properties.
 
 The state of local media
 
-<table><thead><tr><th width="263.3333333333333">Property</th><th width="264">Type</th><th>Description</th></tr></thead><tbody><tr><td>currentCameraDeviceId</td><td><code>string | undefined</code></td><td>The Id of the current camera device</td></tr><tr><td>currentMicrophoneDeviceId</td><td><code>string | undefined</code></td><td>The id of the current microphone device</td></tr><tr><td>cameraDeviceError</td><td><code>unknown</code></td><td></td></tr><tr><td>cameraDevices</td><td><a href="types.md#mediadeviceinfo"><code>MediaDeviceInfo</code></a><code>[]</code></td><td>List of the available camera devices</td></tr><tr><td>isSettingCameraDevice</td><td><code>boolean</code></td><td></td></tr><tr><td>isSettingMicrophoneDevice</td><td><code>boolean</code></td><td></td></tr><tr><td>isStarting</td><td><code>boolean</code></td><td></td></tr><tr><td>localStream</td><td><a href="types.md#mediastream"><code>MediaStream</code></a><code>| undefined</code></td><td>The stream of local media (camera &#x26; microphone)</td></tr><tr><td>lowDataMode</td><td>boolean</td><td>State of low data mode</td></tr><tr><td>microphoneDeviceError</td><td><code>unknown</code></td><td></td></tr><tr><td>microphoneDevices</td><td><a href="types.md#mediadeviceinfo"><code>MediaDeviceInfo</code></a><code>[]</code></td><td>List of the available microphone devices</td></tr><tr><td>speakerDevices</td><td><a href="types.md#mediadeviceinfo"><code>MediaDeviceInfo</code></a><code>[]</code></td><td>List of the available speaker devices</td></tr><tr><td>startError</td><td><code>unknown</code></td><td></td></tr></tbody></table>
+<table><thead><tr><th width="263.3333333333333">Property</th><th width="264">Type</th><th>Description</th></tr></thead><tbody><tr><td>currentCameraDeviceId</td><td><code>string | undefined</code></td><td>The Id of the current camera device</td></tr><tr><td>currentMicrophoneDeviceId</td><td><code>string | undefined</code></td><td>The id of the current microphone device</td></tr><tr><td>cameraDeviceError</td><td><code>unknown</code></td><td></td></tr><tr><td>cameraDevices</td><td><a href="types.md#mediadeviceinfo"><code>MediaDeviceInfo</code></a><code>[]</code></td><td>List of the available camera devices</td></tr><tr><td>cameraPermission</td><td><a href="types.md#devicepermissionstate"><code>DevicePermissionState</code></a><code> | null</code></td><td>Whether the browser lets the page use a camera. <code>null</code> until the browser has answered. Can change at any time, also during a call. See <a href="#camera-and-microphone-permission">Camera and microphone permission</a></td></tr><tr><td>isSettingCameraDevice</td><td><code>boolean</code></td><td></td></tr><tr><td>isSettingMicrophoneDevice</td><td><code>boolean</code></td><td></td></tr><tr><td>isStarting</td><td><code>boolean</code></td><td></td></tr><tr><td>localStream</td><td><a href="types.md#mediastream"><code>MediaStream</code></a><code>| undefined</code></td><td>The stream of local media (camera &#x26; microphone)</td></tr><tr><td>lowDataMode</td><td>boolean</td><td>State of low data mode</td></tr><tr><td>microphoneDeviceError</td><td><code>unknown</code></td><td></td></tr><tr><td>microphoneDevices</td><td><a href="types.md#mediadeviceinfo"><code>MediaDeviceInfo</code></a><code>[]</code></td><td>List of the available microphone devices</td></tr><tr><td>microphonePermission</td><td><a href="types.md#devicepermissionstate"><code>DevicePermissionState</code></a><code> | null</code></td><td>Whether the browser lets the page use a microphone. <code>null</code> until the browser has answered. Can change at any time, also during a call. See <a href="#camera-and-microphone-permission">Camera and microphone permission</a></td></tr><tr><td>speakerDevices</td><td><a href="types.md#mediadeviceinfo"><code>MediaDeviceInfo</code></a><code>[]</code></td><td>List of the available speaker devices</td></tr><tr><td>startError</td><td><code>unknown</code></td><td></td></tr></tbody></table>
 
 ### actions
 
@@ -55,3 +55,32 @@ function MyPreCallUX() {
     </div>;
 }
 ```
+
+## Camera and microphone permission
+
+`cameraPermission` and `microphonePermission` in the state say whether the browser lets the page use each device:
+
+| Value       | Meaning                                                                                                    |
+| ----------- | ---------------------------------------------------------------------------------------------------------- |
+| `"granted"` | Allowed                                                                                                    |
+| `"denied"`  | Refused                                                                                                    |
+| `"prompt"`  | Not known to be allowed or refused. The browser usually asks when media starts, but not always (see below) |
+| `null`      | The browser hasn't answered yet. This lasts a few milliseconds                                             |
+
+The values can change at any time, also during a call. They change when the user changes the site's permissions in the browser, and when the browser allows or refuses starting media, turning on the camera or microphone, or switching devices. When a device becomes allowed, the SDK reads the device list again, so the devices get their ids and labels.
+
+What a browser can tell varies:
+
+* Safari reads `"prompt"` until the page has requested media, whatever its settings say, and doesn't report changes made in its settings. After the user refuses a request it reads `"denied"`, and after they allow one it reads `"granted"`.
+* A browser that can't report the permission for cameras or microphones reads `"prompt"`.
+* A camera or microphone blocked in the operating system's privacy settings can still read `"granted"`.
+
+```tsx
+const localMedia = useLocalMedia({ audio: true, video: true });
+const { cameraPermission } = localMedia.state;
+
+// In the component's JSX
+{cameraPermission === "denied" && <p>Your browser blocks the camera. Allow it in the site settings.</p>}
+```
+
+`useLocalMedia` starts media when it mounts. To check the permissions before media starts, for example to explain the browser's prompt before showing it, create the `WherebyClient` yourself, pass it to `WherebyProvider` as `client`, and read the state from `client.getLocalMedia()`. See [Camera and microphone permission](../core-sdk-reference/api-reference/localmediaclient.md#camera-and-microphone-permission) in the `LocalMediaClient` reference for how to wait until both values are known.

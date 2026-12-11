@@ -14,25 +14,43 @@ Session Transcriptions is currently in Open Beta.
 {% endhint %}
 
 {% hint style="info" %}
-Session Transcriptions is a supplementary feature of our paid Whereby Embedded plans. The price will depend on your **Embedded plan** type and the **language** chosen.
+**Session Transcriptions Billing**
 
-**Primary languages\*:**
+Session Transcriptions is a supplementary feature available on paid Whereby Embedded plans. Pricing depends on your Embedded plan type and the language selected.<br>
 
-* **Build (monthly)** plan: $0.0065 per unmuted participant minute.
-* **Enterprise (annual)** plan:
-  * $0.0055 per unmuted participant minute (for pre-purchased minutes).\*\*
-  * $0.0065 per unmuted participant minute (for over usage).
+##### :mega: Upcoming pricing changes
 
-**Secondary languages\***:
+**From 11 January 2027,** Session Transcriptions billing will change from unmuted participant minutes to **spoken minutes.** The updated rates are listed below:<br>
 
-* Both plan types: $0.024 per unmuted participant minute.
+##### Build (monthly) plan
 
-**\*** Currently, our primary languages include: English, Spanish, Italian, French, Portuguese, and German. All other languages are secondary languages at this time.\
-\*\* To pre-purchase minutes, please reach out to your CSM.
+| **Language**              | **Current rate (until 10 January 2027)** | **New rate (from 11 January 2027)** |
+| ------------------------- | ---------------------------------------- | ----------------------------------- |
+| **Primary languages\***   | $0.0065 per unmuted participant minute   | $0.008 per spoken minute            |
+| **Secondary languages\*** | $0.024 per unmuted participant minute    | $0.012 per spoken minute            |
+
+##### Enterprise (annual) plan
+
+| **Language and usage**                          | **Current rate (until 10 January 2027)** | **New rate (from 11 January 2027)** |
+| ----------------------------------------------- | ---------------------------------------- | ----------------------------------- |
+| Primary languages (pre-purchased minutes)\*\*   | $0.0055 per unmuted participant minute   | $0.007 per spoken minute            |
+| Primary languages (no pre-purchased minutes)    | $0.0065 per unmuted participant minute   | $0.008 per spoken minute            |
+| Secondary languages (pre-purchased minutes)\*\* | $0.024 per unmuted participant minute    | $0.011 per spoken minute            |
+| Secondary languages (no pre-purchased minutes)  | $0.024 per unmuted participant minute    | $0.012 per spoken minute            |
+
+\* **Primary languages:** English, Spanish, Italian, French, Portuguese, and German. All other languages are currently considered secondary languages.
+
+\*\* **Pre-purchased minutes:** To pre-purchase minutes on an Enterprise plan, please contact your CSM.
 {% endhint %}
 
 {% hint style="info" %}
-_What is an unmuted participant minute?_ This is calculated using the number of participants who are unmuted during a call. For example, a 60 minute meeting containing 2 people who are unmuted for the whole meeting would use 120 unmuted participant minutes. Alternatively, a 60 minute meeting with 3 participants, where only 2 participants were unmuted and the third participant was muted for the whole meeting, would also use 120 unmuted participant minutes. From the moment a participant is unmuted, this usage counts towards the number of unmuted participant minutes, even if they do not actively talk or engage on the call.
+**Current billing: Unmuted participant minutes**
+
+_What is an unmuted participant minute?_ This is calculated using the number of participants who are unmuted during a call. For example, a 60 minute meeting containing 2 people who are unmuted for the whole meeting would use 120 unmuted participant minutes. From the moment someone is unmuted, this counts towards the number of unmuted participant minutes, even if they do not actively talk on the call.
+
+**New billing: Spoken minutes (from 11 January 2027)**
+
+_What is a spoken minute?_ This is calculated using the time in which participants are actually speaking. Silence, pauses, and participants who are unmuted but not talking do not count towards this calculation. You are only billed for when someone is speaking.
 {% endhint %}
 
 ## How does it work?

@@ -124,6 +124,30 @@ If no room URL was set, `joinRoom()` rejects with an `Error` instead. The [`Join
 When `joinRoom()` is called again before an earlier join finishes, the earlier promise rejects with `"join_cancelled"` and the new join carries on. The `"join_cancelled"` rejection isn't reported as unhandled, so an app that leaves without awaiting the join, for example on unmount, doesn't need to catch it.
 {% endhint %}
 
+### Why you were removed
+
+When you're removed from the room, the connection status becomes `"kicked"` and `kickReason` in the room connection state says why:
+
+* `"end-meeting"`: someone ended the meeting for everyone with `endMeeting()`.
+* `"kick"`: someone removed you with `kickParticipant()`.
+
+The server sends other reasons too, such as `"time-limit"` and `"concurrency-controls"`, so handle values you don't expect. See [`KickReason`](../../types/roomconnection-types.md#kickreason). `kickReason` is `null` until you're removed, and when the server sent no reason. It stays set after you're disconnected, and is cleared when you join again.
+
+```javascript
+roomConnection.subscribeToConnectionStatus((status) => {
+    if (status !== "kicked") return;
+
+    const { kickReason } = roomConnection.getState();
+    if (kickReason === "end-meeting") {
+        showMessage("The meeting has ended");
+    } else if (kickReason === "kick") {
+        showMessage("You were removed from the meeting");
+    } else {
+        showMessage("You were disconnected from the meeting");
+    }
+});
+```
+
 ### Room integrations
 
 `startRoomIntegration`, `stopRoomIntegration` and `updateRoomIntegrationProps` share YouTube videos and Miro boards with the room. See [Room Integrations](room-integrations.md).

@@ -21,6 +21,7 @@ The current state of the room. Use this state to render your custom video experi
 | chatMessages                   | [`ChatMessage[]`](../types.md#chatmessage)                                                          | The chat messages which have been sent in the room since connecting                                                                                                                                                                                                                                              |
 | cloudRecording                 | [`CloudRecordingState`](../types.md#cloudrecordingstate)`?`                                         | Indicates whether cloud recording is active in the room                                                                                                                                                                                                                                                          |
 | connectionStatus               | [`RoomConnectionStatus`](../types.md#roomconnectionstatus)                                          | Overall status of the room connection                                                                                                                                                                                                                                                                            |
+| kickReason                     | [`KickReason`](../types.md#kickreason)` \| null`                                                    | Why you were removed from the room when `connectionStatus` is `"kicked"`: `"end-meeting"` or `"kick"`, or another reason the server sends. `null` until you're removed, and cleared when you join again. See [Why you were removed](./#why-you-were-removed) |
 | joinStage                      | [`JoinRoomStage`](../types.md#joinroomstage)` \| null`                                              | The step `joinRoom()` is waiting on, or `null` when no join is in progress. See [Join stage](./#join-stage)                                                                                                                                                                                                      |
 | localScreenshare               | [<mark style="color:blue;">`LocalScreenshareState`</mark>](../types.md#localscreensharestatus-2)`?` | Indicates whether local screensharing is active in the room                                                                                                                                                                                                                                                      |
 | localParticipant               | [`LocalParticipant`](../types.md#localparticipant)`?`                                               | A representation of the local participant in the call (you)                                                                                                                                                                                                                                                      |
@@ -92,6 +93,25 @@ The [`JoinRoomErrorNames`](../types.md#joinroomerrornames) type lists the errors
 {% hint style="info" %}
 When `joinRoom()` is called again before an earlier join finishes, the earlier promise rejects with `"join_cancelled"` and the new join carries on. The `"join_cancelled"` rejection isn't reported as unhandled, so a component that leaves on unmount without awaiting the join doesn't need to catch it. If it does catch errors, ignore `"join_cancelled"` there, as in the [usage example](./#usage).
 {% endhint %}
+
+#### Why you were removed
+
+When you're removed from the room, `connectionStatus` becomes `"kicked"` and `kickReason` says why:
+
+* `"end-meeting"`: someone ended the meeting for everyone with `endMeeting()`.
+* `"kick"`: someone removed you with `kickParticipant()`.
+
+The server sends other reasons too, such as `"time-limit"` and `"concurrency-controls"`, so handle values you don't expect. See [`KickReason`](../types.md#kickreason). `kickReason` is `null` until you're removed, and when the server sent no reason. It stays set after you're disconnected, and is cleared when you join again.
+
+```tsx
+const { connectionStatus, kickReason } = roomConnection.state;
+
+if (connectionStatus === "kicked") {
+    if (kickReason === "end-meeting") return <p>The meeting has ended</p>;
+    if (kickReason === "kick") return <p>You were removed from the meeting</p>;
+    return <p>You were disconnected from the meeting</p>;
+}
+```
 
 #### Room integration actions
 

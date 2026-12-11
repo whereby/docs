@@ -25,7 +25,7 @@ A share goes through these stages:
 3. **Share.** The server records the session and broadcasts it to everyone in the room, or in the current breakout group, including the sender.
 4. **Show.** The session appears in `state.roomIntegrations.running`. `VideoGrid` shows it by default. In your own layout, [`useRoomIntegrationView`](../../reference/react-hooks-reference/useroomintegrationview.md) gives you the iframe that shows it.
 5. **Sync.** When the content changes, for example the presenter pauses, the change goes to the server and comes back to everyone through the state. The hook sends each frame only the props that changed.
-6. **Stop.** The person who started it, or a host, stops it with `actions.stopRoomIntegration` or the close control inside the content.
+6. **Stop.** The person who started it, or a participant whose role is `owner`, `host` or `assistant`, stops it with `actions.stopRoomIntegration` or the close control inside the content.
 
 The room connection state is the source of truth. An iframe that reloads asks for the session's current props and catches up.
 
@@ -187,7 +187,7 @@ The view hook also returns `getVolume` and `setVolume` for a per-device volume c
 
 ## Step 5: Stop
 
-Two people can stop an integration: the participant who started it, and a host. The SDK works this out for you in `session.canStop`.
+Two kinds of participant can stop an integration: the participant who started it, and anyone whose role is `owner`, `host` or `assistant`. The SDK works this out for you in `session.canStop`.
 
 ```tsx
 <button

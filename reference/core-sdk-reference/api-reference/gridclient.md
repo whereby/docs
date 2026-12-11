@@ -51,7 +51,7 @@ grid.setClientViewOrder([raisedHandId]);
 
 With `setClientViewOrder`, the client views you list go first, in that order. The ones you leave out keep their current order after them, and participants who join later go at the end. There's no way to reset to join order: list the client views in the order you want instead. `reorderClientViews` does nothing when either id isn't a client view in the room.
 
-`swapSpotlightOrder` swaps two spotlighted client views for everyone in the room. Only participants who can spotlight, such as hosts, can call it: check `canSpotlight` in the grid state. It does nothing when either client view isn't spotlighted. The order of `spotlightedParticipants` changes when the server confirms the swap, so it doesn't change straight away.
+`swapSpotlightOrder` swaps two spotlighted client views for everyone in the room. Only participants who can spotlight, such as hosts, owners, members and assistants, can call it: check `canSpotlight` in the grid state. It does nothing when either client view isn't spotlighted. The order of `spotlightedParticipants` changes when the server confirms the swap, so it doesn't change straight away.
 
 In a React app, [`moveCell`](../../react-hooks-reference/videogrid.md#reordering-tiles) on `VideoGrid` picks the right one of these for a dropped tile.
 

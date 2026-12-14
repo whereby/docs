@@ -18,8 +18,6 @@ Create a new project for a simple app using the latest version of Xcode.
 
 ### Installing the Whereby native iOS SDK
 
-#### Using Swift Package Manager
-
 1. Open your project in Xcode and select File > Add Package Dependencies...
 2.  In the Search or Enter Package URL text field, search for `Whereby` or enter the repository URL:
 
@@ -29,28 +27,6 @@ Create a new project for a simple app using the latest version of Xcode.
 3. Add the package
 
 For more details, see [Adding Package Dependencies to Your App](https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app).
-
-#### Using CocoaPods
-
-{% hint style="warning" %}
-CocoaPods: New versions of the Whereby iOS SDK will no longer be published to CocoaPods after **October 2026**. Existing CocoaPods versions will remain available and installations will remain functional. Please migrate to Swift Package Manager.
-{% endhint %}
-
-1.  Add the `WherebySDK` pod to your project's Podfile:
-
-    ```bash
-    target 
-        ...
-        pod 'WherebySDK'
-    end
-    ```
-2.  In the Terminal, navigate to the directory containing your Podfile and run:
-
-    ```bash
-    pod install
-    ```
-
-For more details, see [Cocoapods Instructions](https://cocoapods.org/pods/Instructions).
 
 ### Setting the required permissions and capabilities
 

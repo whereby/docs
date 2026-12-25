@@ -1,6 +1,6 @@
 # Using Whereby events
 
-Now that you've mastered using custom commands, let's move onto events!
+Now that you've mastered using custom commands, let's move on to events!
 
 The `<whereby-embed>` web component fires custom events that allow your application to respond to real-time changes in the meeting room. This enables you to create dynamic user interfaces, provide helpful feedback, and implement custom behaviors based on what's happening during the video call.
 

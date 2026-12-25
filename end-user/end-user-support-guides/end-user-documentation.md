@@ -91,7 +91,7 @@ In Windows 10, you're able to set a default Microphone, but there are also syste
 {% tab title="Mobile" %}
 When permissions have been denied, you can tap the "Try Again" button and select to Allow.
 
-If they are still blocked, the only way to reset them is to go in to the Settings app of your device and find the permissions to reset. Here are the general steps to do so:
+If they are still blocked, the only way to reset them is to go into the Settings app of your device and find the permissions to reset. Here are the general steps to do so:
 
 1. On your device, open the Settings app
 2. Search for the application by its name

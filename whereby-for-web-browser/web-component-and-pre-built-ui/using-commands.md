@@ -1,6 +1,6 @@
 # Using commands
 
-Now that you've mastered attributes, let's move onto using custom commands!
+Now that you've mastered attributes, let's move on to using custom commands!
 
 The `<whereby-embed>` web component exposes a set of methods your application can invoke to perform actions in the room. This is ideal for implementing custom controls for your Whereby component-based video call functionality. In this article, we'll show you how to recreate the bottom toolbar, which we hid at the end of the [Configuring with attributes](configuring-with-attributes.md) guide.
 
